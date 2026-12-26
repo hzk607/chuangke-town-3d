@@ -8,9 +8,17 @@
 <nav><button id="overview">⌂ 园区总览</button><button id="walk">3D漫游</button><button data-id="b1">1号楼</button><button data-id="b2">2号楼</button><button data-id="b3">3号楼</button><button data-id="b4">4号楼</button></nav>
 <div class="panel" id="info"><h3>园区概况 / CAMPUS</h3>严格按已确认的四栋建筑组织。拖动旋转、双指缩放，点击建筑查看信息。<p>室内为2号楼办公场景示意：灰色木纹地板、白色柱体、格栅吊顶、开放式工位和玻璃隔断。尺寸与房间布局待现场测绘校准。</p></div>
 <footer><button id="inside">进入2号楼室内</button><button id="floor">切换楼层</button><button id="day">昼 / 夜</button></footer><div class="hint">拖动旋转 · 滚轮/双指缩放 · 点击建筑查看 · WASD漫游</div><div id="msg"></div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+  }
+}
+</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const host=document.querySelector('#view'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9ebdca);scene.fog=new THREE.Fog(0x9ebdca,110,210);
 const camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,500);camera.position.set(65,65,75);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);
